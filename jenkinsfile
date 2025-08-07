@@ -1,0 +1,29 @@
+pipeline{
+    agent any
+   environment{
+       MY_ENV_VAR = credentials("some_value")
+   }
+   stages{
+    stage('Install'){
+        steps{
+            bat 'npm install'
+        }
+    }
+    stage('test'){
+        steps{
+            echo "Running tests"
+        }
+        
+    }
+    stage('build'){
+        steps{
+            bat 'npm run build'
+        }
+    }
+    stage('deploy'){
+        steps{
+            echo "npx vercel deploy --prod --token ${MY_ENV_VAR}"
+        }
+    }
+   }
+}
